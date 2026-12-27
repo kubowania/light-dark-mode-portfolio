@@ -269,7 +269,51 @@ footer {
 }
 
 @media only screen and (max-width: 1300px) {
+  .main {
+    height: auto;
+    min-height: 80vh;
+    justify-content: center;
+  }
+
   .hero-image {
-    display: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    place-items: center;
+    max-width: 440px;
+    margin-bottom: 0;
+  }
+
+  /* Let the grid place the cubes instead of using their desktop offsets. */
+  .hero-image .cube {
+    position: static;
+  }
+
+  .main-text {
+    margin-bottom: 0;
+  }
+}
+
+@media only screen and (max-width: 970px) {
+  .main {
+    flex-direction: column;
+  }
+
+  .main-text {
+    width: auto;
+    padding: 0 0 30px;
+  }
+
+  .hero-image {
+    width: 100%;
+  }
+}
+
+@media only screen and (max-width: 400px) {
+  .hero-image {
+    height: 260px;
+  }
+
+  .hero-image .cube {
+    transform: scale(0.7) rotate(-25deg) skew(25deg);
   }
 }
